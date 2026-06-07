@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAL Detailing | Premium Mobil Seramik Kaplama ve Detaylandırma</title>
+    <meta name="description" content="İstanbul'un batı semtlerine yerinde, premium mobil detaylı yıkama ve uzun süreli seramik kaplama hizmeti. Aracınızı bal gibi parlatalım!">
+    
+    <!-- Google Fonts: Montserrat for Headings, Inter for Body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        balGold: '#EAB308', // Zengin altın sarısı
+                        balGoldDark: '#B45309', // Kehribar/Koyu altın
+                        balDark: '#0A0A0A', // Siyah/Koyu Grafit
+                        balGray: '#171717', // Grafit
+                        balLightGray: '#262626' // Açık Grafit
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles for Premium Feel */
+        body {
+            background-color: #0A0A0A;
+            color: #f3f4f6;
+        }
+        
+        .gold-text-gradient {
+            background: linear-gradient(to right, #EAB308, #FDE047, #EAB308);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gold-border-glow:hover {
+            box-shadow: 0 0 15px rgba(234, 179, 8, 0.3);
+            border-color: rgba(234, 179, 8, 0.8);
+        }
+
+        /* Scroll Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(23, 23, 23, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="antialiased font-sans selection:bg-balGold selection:text-balDark relative">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass border-b border-balLightGray transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-balGold to-balGoldDark flex items-center justify-center text-balDark">
+                        <i class="fa-solid fa-bee text-xl"></i>
+                    </div>
+                    <span class="font-heading font-bold text-2xl tracking-wider">
+                        BAL<span class="font-light text-balGold">DETAILING</span>
+                    </span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#hizmetler" class="text-sm font-medium hover:text-balGold transition-colors">Hizmetler</a>
+                    <a href="#neden-biz" class="text-sm font-medium hover:text-balGold transition-colors">Neden Biz</a>
+                    <a href="#galeri" class="text-sm font-medium hover:text-balGold transition-colors">Galeri</a>
+                    <a href="#hizmet-bolgeleri" class="text-sm font-medium hover:text-balGold transition-colors">Hizmet Bölgeleri</a>
+                    <a href="#iletisim" class="bg-balGold text-balDark px-6 py-2.5 rounded-md font-heading font-bold text-sm hover:bg-yellow-400 transition-all shadow-[0_0_10px_rgba(234,179,8,0.4)]">
+                        İletişim & Randevu
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-balGray border-t border-balLightGray">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col">
+                <a href="#hizmetler" class="block px-3 py-2 rounded-md text-base font-medium hover:text-balGold hover:bg-balLightGray">Hizmetler</a>
+                <a href="#neden-biz" class="block px-3 py-2 rounded-md text-base font-medium hover:text-balGold hover:bg-balLightGray">Neden Biz</a>
+                <a href="#galeri" class="block px-3 py-2 rounded-md text-base font-medium hover:text-balGold hover:bg-balLightGray">Galeri</a>
+                <a href="#hizmet-bolgeleri" class="block px-3 py-2 rounded-md text-base font-medium hover:text-balGold hover:bg-balLightGray">Hizmet Bölgeleri</a>
+                <a href="#iletisim" class="block px-3 py-2 mt-4 text-center rounded-md text-base font-bold bg-balGold text-balDark">İletişim & Randevu</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="WhatsApp Image 2026-06-07 at 22.20.39.jpeg" alt="BAL Detailing Mercedes Sprinter Mobil Hizmet Aracı" class="w-full h-full object-cover object-center" />
+            <div class="absolute inset-0 bg-gradient-to-r from-balDark via-balDark/85 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-balDark via-transparent to-transparent"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 text-center md:text-left max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mt-16">
+            <div class="max-w-3xl reveal">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-balGold/30 bg-balGold/10 mb-6 backdrop-blur-sm">
+                    <span class="w-2 h-2 rounded-full bg-balGold animate-pulse"></span>
+                    <span class="text-balGold text-xs font-semibold tracking-widest uppercase">Premium Mobil Hizmet</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-heading font-extrabold leading-tight mb-6">
+                    Aracınızı <br />
+                    <span class="gold-text-gradient">Bal Gibi Parlatalım!</span>
+                </h1>
+                
+                <p class="text-lg md:text-xl text-gray-300 mb-8 max-w-2xl font-light leading-relaxed">
+                    İstanbul'un batı semtlerine <span class="font-medium text-white">(Büyükçekmece, Beylikdüzü, Esenyurt, Avcılar, Bahçeşehir)</span> yerinde, premium mobil detaylı yıkama ve uzun süreli seramik kaplama hizmeti.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="#hizmetler" class="bg-balGold text-balDark px-8 py-4 rounded-md font-heading font-bold hover:bg-yellow-400 transition-all text-center shadow-[0_4px_20px_rgba(234,179,8,0.3)]">
+                        Hizmetlerimizi İncele
+                    </a>
+                    <a href="#iletisim" class="glass px-8 py-4 rounded-md font-heading font-bold text-white hover:bg-balLightGray transition-all border border-gray-600 flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-green-500 text-xl"></i> İletişime Geç
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="hizmetler" class="py-24 bg-balDark relative">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-balGold/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-balGold text-sm font-bold tracking-widest uppercase mb-2">Uzmanlık Alanımız</h2>
+                <h3 class="text-3xl md:text-5xl font-heading font-bold text-white">Premium Hizmetlerimiz</h3>
+                <div class="w-24 h-1 bg-balGold mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Service 1 -->
+                <div class="bg-balGray border border-balLightGray rounded-xl p-8 transition-all duration-300 gold-border-glow group reveal">
+                    <div class="w-14 h-14 bg-balDark rounded-lg border border-balGold/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-shower text-3xl text-balGold"></i>
+                    </div>
+                    <h4 class="text-xl font-heading font-bold text-white mb-3 group-hover:text-balGold transition-colors">Mobil Detaylı Yıkama</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Yerinde yüksek basınçlı yıkama, ince iç detaylandırma, buharlı temizlik, vakum ve toz alma. Konforlu, hızlı ve kusursuz temizlik kapınızda.
+                    </p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-balGray border border-balLightGray rounded-xl p-8 transition-all duration-300 gold-border-glow group reveal" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-balDark rounded-lg border border-balGold/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-shield-halved text-3xl text-balGold"></i>
+                    </div>
+                    <h4 class="text-xl font-heading font-bold text-white mb-3 group-hover:text-balGold transition-colors">Seramik Kaplama</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Uzun süreli koruma, cam gibi derin parlaklık ve maksimum su iticilik. Aracınızın boyasını çevresel faktörlere karşı koruyan en üst seviye teknoloji.
+                    </p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-balGray border border-balLightGray rounded-xl p-8 transition-all duration-300 gold-border-glow group reveal" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-balDark rounded-lg border border-balGold/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-spray-can-sparkles text-3xl text-balGold"></i>
+                    </div>
+                    <h4 class="text-xl font-heading font-bold text-white mb-3 group-hover:text-balGold transition-colors">Pasta Cila & Çizik Giderme</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Kusursuz yüzey restorasyonu, ince çiziklerin ve harelerin giderilmesi. Çok aşamalı polisaj işlemi ile fabrika çıkışı yüzey parlaklığı.
+                    </p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-balGray border border-balLightGray rounded-xl p-8 transition-all duration-300 gold-border-glow group reveal" style="transition-delay: 300ms;">
+                    <div class="w-14 h-14 bg-balDark rounded-lg border border-balGold/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-dharmachakra text-3xl text-balGold"></i>
+                    </div>
+                    <h4 class="text-xl font-heading font-bold text-white mb-3 group-hover:text-balGold transition-colors">Jant & Motor Koruma</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Jantların demir tozundan arındırılması, derinlemesine temizliği ve fren tozu koruması. Motor bloğunun güvenli temizliği ve plastik koruyucu uygulaması.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section id="neden-biz" class="py-24 bg-balGray relative border-y border-balLightGray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                
+                <!-- Left Content -->
+                <div class="w-full lg:w-1/2 reveal">
+                    <h2 class="text-balGold text-sm font-bold tracking-widest uppercase mb-2">Neden Bal Detailing?</h2>
+                    <h3 class="text-3xl md:text-5xl font-heading font-bold text-white mb-6">Mükemmellik <br>Kapınıza Geliyor.</h3>
+                    <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                        Sıradan bir yıkamanın ötesinde, aracınızın değerini koruyan ve estetiğini zirveye taşıyan premium bir deneyim sunuyoruz. Sadece profesyonellerin tercih ettiği kusursuz mobil atölyemizle zamanınızı çalmadan harika sonuçlar üretiyoruz.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-balDark flex items-center justify-center flex-shrink-0 border border-balGold/30">
+                                <i class="fa-solid fa-truck-fast text-balGold"></i>
+                            </div>
+                            <div>
+                                <h5 class="text-white font-bold mb-1">Mobil Konfor</h5>
+                                <p class="text-xs text-gray-400">Tam donanımlı aracımızla kapınıza kadar gelen profesyonel hizmet.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-balDark flex items-center justify-center flex-shrink-0 border border-balGold/30">
+                                <i class="fa-regular fa-gem text-balGold"></i>
+                            </div>
+                            <div>
+                                <h5 class="text-white font-bold mb-1">Altın Standart</h5>
+                                <p class="text-xs text-gray-400">Yalnızca sektörün en iyi markalarına ait premium kimyasallar ve ekipmanlar.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-balDark flex items-center justify-center flex-shrink-0 border border-balGold/30">
+                                <i class="fa-solid fa-map-location-dot text-balGold"></i>
+                            </div>
+                            <div>
+                                <h5 class="text-white font-bold mb-1">Konum Uzmanlığı</h5>
+                                <p class="text-xs text-gray-400">Büyükçekmece, Beylikdüzü ve çevre semtlere özel, hızlı ve etkin servis ağı.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-balDark flex items-center justify-center flex-shrink-0 border border-balGold/30">
+                                <i class="fa-solid fa-star text-balGold"></i>
+                            </div>
+                            <div>
+                                <h5 class="text-white font-bold mb-1">%100 Memnuniyet</h5>
+                                <p class="text-xs text-gray-400">En ince detaya kadar profesyonel ve titiz işçilik garantisi.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Image (Mobil Aracınızın İçi / Düzenli Atölye) -->
+                <div class="w-full lg:w-1/2 reveal">
+                    <div class="relative rounded-2xl overflow-hidden border border-balLightGray shadow-[0_0_30px_rgba(234,179,8,0.15)]">
+                        <img src="WhatsApp Image 2026-06-07 at 22.21.26.jpeg" alt="BAL Detailing Tam Donanımlı Mobil Atölye İç Düzeni" class="w-full h-auto object-cover hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-balDark/90 via-balDark/20 to-transparent flex items-end p-8">
+                            <div class="bg-balDark/90 backdrop-blur px-6 py-4 rounded-xl border border-balGold/30">
+                                <p class="text-balGold font-bold text-sm tracking-widest uppercase mb-1">Profesyonel Donanım</p>
+                                <p class="text-white text-base font-semibold">Gelişmiş jeneratör, basınçlı yıkama ve özel detailing ekipmanlarımızla her an hazırız.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section (Yazısız ve Tamamen Gerçek Fotoğraflar) -->
+    <section id="galeri" class="py-24 bg-balDark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12 reveal">
+                <div>
+                    <h2 class="text-balGold text-sm font-bold tracking-widest uppercase mb-2">Çalışmalarımız</h2>
+                    <h3 class="text-3xl md:text-5xl font-heading font-bold text-white">Mobil Atölyemiz ve Uygulamalarımız</h3>
+                </div>
+                <a href="https://instagram.com/baldetailing" target="_blank" class="hidden md:flex items-center gap-2 text-gray-400 hover:text-balGold transition-colors pb-2">
+                    Daha fazlası Instagram'da <i class="fa-brands fa-instagram"></i>
+                </a>
+            </div>
+
+            <!-- CSS Grid Gallery - 3 Column Layout (No text overlay) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Gallery Item 1 (Mercedes Sprinter Sunset) -->
+                <div class="relative overflow-hidden rounded-xl h-64 md:h-80 border border-balLightGray/60 hover:border-balGold/40 shadow-lg transition-all duration-300 group reveal">
+                    <img src="WhatsApp Image 2026-06-07 at 22.20.39.jpeg" alt="BAL Detailing Mercedes Sprinter Mobil Hizmet Aracı" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
+                </div>
+
+                <!-- Gallery Item 2 (Sprinter Equipment Interior) -->
+                <div class="relative overflow-hidden rounded-xl h-64 md:h-80 border border-balLightGray/60 hover:border-balGold/40 shadow-lg transition-all duration-300 group reveal" style="transition-delay: 50ms;">
+                    <img src="WhatsApp Image 2026-06-07 at 22.21.26.jpeg" alt="BAL Detailing Mobil Hizmet Aracı İç Ekipman Düzeni" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
+                </div>
+
+                <!-- Gallery Item 3 (Toyota Land Cruiser Prado) -->
+                <div class="relative overflow-hidden rounded-xl h-64 md:h-80 border border-balLightGray/60 hover:border-balGold/40 shadow-lg transition-all duration-300 group reveal" style="transition-delay: 100ms;">
+                    <img src="image_319ee0.jpg" alt="BAL Detailing Toyota Land Cruiser Seramik Kaplama Uygulaması" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
+                </div>
+
+                <!-- Gallery Item 4 (Black BMW iX SUV) -->
+                <div class="relative overflow-hidden rounded-xl h-64 md:h-80 border border-balLightGray/60 hover:border-balGold/40 shadow-lg transition-all duration-300 group reveal" style="transition-delay: 150ms;">
+                    <img src="WhatsApp Image 2026-06-07 at 22.26.26.jpeg" alt="BAL Detailing BMW iX Boya Koruma ve Detaylı Parlatma" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
+                </div>
+
+                <!-- Gallery Item 5 (Black Tesla) -->
+                <div class="relative overflow-hidden rounded-xl h-64 md:h-80 border border-balLightGray/60 hover:border-balGold/40 shadow-lg transition-all duration-300 group reveal" style="transition-delay: 200ms;">
+                    <img src="WhatsApp Image 2026-06-07 at 22.26.51.jpeg" alt="BAL Detailing Tesla Seramik Kaplama" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
+                </div>
+
+                <!-- Gallery Item 6 (White BMW 5 Series) -->
+                <div class="relative overflow-hidden rounded-xl h-64 md:h-80 border border-balLightGray/60 hover:border-balGold/40 shadow-lg transition-all duration-300 group reveal" style="transition-delay: 250ms;">
+                    <img src="WhatsApp Image 2026-06-07 at 22.27.25.jpeg" alt="BAL Detailing BMW 5 Serisi Pasta Cila ve Çizik Giderme" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
+                </div>
+
+            </div>
+            
+            <div class="mt-8 text-center md:hidden">
+                <a href="https://instagram.com/baldetailing" target="_blank" class="text-balGold hover:text-white transition-colors">
+                    Instagram'da Daha Fazla Gör <i class="fa-brands fa-instagram ml-1"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW DETAILED SERVICE AREAS SECTION (Hizmet Bölgelerimiz Direkt Sayfa Yapısı) -->
+    <section id="hizmet-bolgeleri" class="py-24 bg-balGray relative border-t border-balLightGray">
+        <div class="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-balDark to-transparent pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-balGold text-sm font-bold tracking-widest uppercase mb-2">Mobil Hizmet Ağı</h2>
+                <h3 class="text-3xl md:text-5xl font-heading font-bold text-white">Hizmet Verdiğimiz İlçeler</h3>
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto text-sm md:text-base">
+                    Aşağıdaki ilçelerden dilediğinizi seçerek sunduğumuz özel yerinde servis çözümlerimizi, bölge teslimat sürelerimizi ve detaylarımızı anında görüntüleyin.
+                </p>
+                <div class="w-24 h-1 bg-balGold mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-8 items-start reveal">
+                <!-- Left: Interactive District Tab Buttons -->
+                <div class="w-full lg:w-1/3 flex flex-row lg:flex-col overflow-x-auto lg:overflow-visible gap-2 pb-4 lg:pb-0 scrollbar-none">
+                    <button onclick="activateDistrictTab('buyukcekmece')" id="tab-btn-buyukcekmece" class="district-tab-btn flex-shrink-0 flex items-center gap-3 w-auto lg:w-full px-6 py-4 rounded-xl border transition-all text-left font-heading font-bold text-sm bg-balDark border-balGold text-balGold shadow-[0_4px_12px_rgba(234,179,8,0.15)]">
+                        <i class="fa-solid fa-location-dot text-base"></i>
+                        <span>Büyükçekmece</span>
+                    </button>
+                    
+                    <button onclick="activateDistrictTab('beylikduzu')" id="tab-btn-beylikduzu" class="district-tab-btn flex-shrink-0 flex items-center gap-3 w-auto lg:w-full px-6 py-4 rounded-xl border transition-all text-left font-heading font-bold text-sm bg-balDark/40 border-balLightGray text-gray-400 hover:text-white hover:border-gray-500">
+                        <i class="fa-solid fa-location-dot text-base"></i>
+                        <span>Beylikdüzü</span>
+                    </button>
+                    
+                    <button onclick="activateDistrictTab('esenyurt')" id="tab-btn-esenyurt" class="district-tab-btn flex-shrink-0 flex items-center gap-3 w-auto lg:w-full px-6 py-4 rounded-xl border transition-all text-left font-heading font-bold text-sm bg-balDark/40 border-balLightGray text-gray-400 hover:text-white hover:border-gray-500">
+                        <i class="fa-solid fa-location-dot text-base"></i>
+                        <span>Esenyurt</span>
+                    </button>
+                    
+                    <button onclick="activateDistrictTab('avcilar')" id="tab-btn-avcilar" class="district-tab-btn flex-shrink-0 flex items-center gap-3 w-auto lg:w-full px-6 py-4 rounded-xl border transition-all text-left font-heading font-bold text-sm bg-balDark/40 border-balLightGray text-gray-400 hover:text-white hover:border-gray-500">
+                        <i class="fa-solid fa-location-dot text-base"></i>
+                        <span>Avcılar</span>
+                    </button>
+                    
+                    <button onclick="activateDistrictTab('bahcesehir')" id="tab-btn-bahcesehir" class="district-tab-btn flex-shrink-0 flex items-center gap-3 w-auto lg:w-full px-6 py-4 rounded-xl border transition-all text-left font-heading font-bold text-sm bg-balDark/40 border-balLightGray text-gray-400 hover:text-white hover:border-gray-500">
+                        <i class="fa-solid fa-location-dot text-base"></i>
+                        <span>Bahçeşehir</span>
+                    </button>
+                </div>
+
+                <!-- Right: Active Content Panel -->
+                <div class="w-full lg:w-2/3 bg-balDark border border-balLightGray rounded-2xl p-8 md:p-10 min-h-[400px] flex flex-col justify-between relative shadow-2xl overflow-hidden">
+                    <!-- Subtle Glow -->
+                    <div class="absolute -right-24 -bottom-24 w-64 h-64 bg-balGold/5 rounded-full blur-3xl pointer-events-none"></div>
+                    
+                    <div id="district-content" class="transition-opacity duration-300">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-full bg-balGold/10 border border-balGold/20 flex items-center justify-center">
+                                    <i class="fa-solid fa-compass text-balGold text-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 id="active-district-title" class="text-2xl font-heading font-bold text-white">Büyükçekmece</h4>
+                                    <span class="text-xs text-balGold font-semibold">Mobil Hizmet Bölgesi</span>
+                                </div>
+                            </div>
+                            <div class="bg-balLightGray/50 border border-balLightGray px-4 py-2 rounded-xl text-center sm:text-right">
+                                <span class="block text-[10px] text-gray-500 uppercase tracking-widest">Ort. Ulaşım Süresi</span>
+                                <span id="active-district-time" class="text-balGold font-heading font-extrabold text-sm md:text-base">30-45 Dakika</span>
+                            </div>
+                        </div>
+
+                        <p id="active-district-desc" class="text-gray-300 text-sm md:text-base leading-relaxed mb-8">
+                            Mimaroba, Sinanoba, Güzelce, Tepekent, Alkent 2000 ve sahil şeridindeki tüm noktalara kesintisiz mobil servisimiz mevcuttur. Geniş villa garajlarına ve müstakil sitelere tam donanımlı sessiz jeneratörlü aracımızla anında konumlanıyoruz.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                            <div class="bg-balGray/60 p-4 rounded-xl border border-balLightGray flex items-center gap-3">
+                                <i class="fa-solid fa-fire text-balGold text-lg"></i>
+                                <div>
+                                    <span class="block text-[10px] text-gray-500 uppercase">En Popüler Tercih</span>
+                                    <span id="active-district-popular" class="text-white text-xs md:text-sm font-bold">Seramik Kaplama & Detaylı Yıkama</span>
+                                </div>
+                            </div>
+                            <div class="bg-balGray/60 p-4 rounded-xl border border-balLightGray flex items-center gap-3">
+                                <i class="fa-solid fa-truck-pickup text-balGold text-lg"></i>
+                                <div>
+                                    <span class="block text-[10px] text-gray-500 uppercase">Mobil İstasyon Modu</span>
+                                    <span class="text-white text-xs md:text-sm font-bold">Sessiz Jeneratör & Su Tanklı</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 border-t border-balLightGray flex flex-col sm:flex-row justify-between items-center gap-4">
+                        <div class="text-center sm:text-left">
+                            <span class="text-xs text-gray-400 block">Bölgeye özel servis aracımız için</span>
+                            <span class="text-white text-xs font-semibold">Ulaşım ücreti alınmamaktadır.</span>
+                        </div>
+                        <a href="#" id="active-district-wa-btn" target="_blank" class="inline-flex items-center gap-2 bg-[#25D366] text-white px-6 py-3.5 rounded-xl font-bold text-sm hover:bg-[#1ebe57] transition-all w-full sm:w-auto justify-center shadow-lg">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span id="active-district-btn-text">Büyükçekmece Randevusu Al</span>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Appointment & Contact Section -->
+    <section id="iletisim" class="py-24 bg-balDark relative overflow-hidden">
+        <div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-balDark to-transparent"></div>
+        <div class="absolute top-1/2 left-0 w-64 h-64 bg-balGold/5 rounded-full blur-3xl -translate-y-1/2 -translate-x-1/2"></div>
+
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-balGray border border-balLightGray rounded-2xl p-8 md:p-12 shadow-2xl text-center reveal">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold text-white mb-4">Hemen Randevu Alın</h2>
+                <p class="text-gray-400 mb-8">Aracınızı yerinde dönüştürelim. Bize doğrudan WhatsApp üzerinden ulaşın, anında fiyat ve randevu bilgisi alın.</p>
+                
+                <div class="flex flex-col items-center justify-center gap-8">
+                    <a href="https://wa.me/905550000000" target="_blank" class="inline-flex items-center justify-center w-full sm:w-auto gap-3 bg-[#25D366] text-white px-8 py-5 rounded-xl font-bold text-lg hover:bg-[#1ebe57] transition-all transform hover:-translate-y-1 shadow-[0_10px_20px_rgba(37,211,102,0.3)]">
+                        <i class="fa-brands fa-whatsapp text-3xl"></i>
+                        WhatsApp'tan Randevu Al
+                    </a>
+
+                    <div class="flex flex-col sm:flex-row gap-6 sm:gap-12 pt-8 border-t border-balLightGray w-full justify-center">
+                        <div class="flex items-center justify-center gap-4 text-gray-300">
+                            <div class="w-12 h-12 rounded-full bg-balDark flex items-center justify-center text-balGold border border-balLightGray">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="text-xs text-gray-500">Bizi Arayın</p>
+                                <p class="font-medium font-heading">+90 (555) 000 00 00</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-center gap-4 text-gray-300">
+                            <div class="w-12 h-12 rounded-full bg-balDark flex items-center justify-center text-balGold border border-balLightGray">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="text-xs text-gray-500">E-posta</p>
+                                <p class="font-medium">info@baldetailing.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-balDark border-t border-balLightGray pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                
+                <!-- Logo & About -->
+                <div class="col-span-1 lg:col-span-1">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 rounded-full bg-balGold flex items-center justify-center text-balDark">
+                            <i class="fa-solid fa-bee text-sm"></i>
+                        </div>
+                        <span class="font-heading font-bold text-xl tracking-wider text-white">
+                            BAL<span class="font-light text-balGold">DETAILING</span>
+                        </span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Premium araçların hak ettiği kusursuz bakım. Mobil detaylandırma ve seramik kaplama uzmanınız.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://instagram.com/baldetailing" target="_blank" class="w-10 h-10 rounded-full bg-balGray flex items-center justify-center text-gray-400 hover:text-balGold hover:border-balGold border border-balLightGray transition-all">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-balGray flex items-center justify-center text-gray-400 hover:text-balGold hover:border-balGold border border-balLightGray transition-all">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-heading font-bold mb-6">Hızlı Bağlantılar</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 hover:text-balGold text-sm transition-colors">Ana Sayfa</a></li>
+                        <li><a href="#hizmetler" class="text-gray-400 hover:text-balGold text-sm transition-colors">Hizmetlerimiz</a></li>
+                        <li><a href="#neden-biz" class="text-gray-400 hover:text-balGold text-sm transition-colors">Neden Biz?</a></li>
+                        <li><a href="#galeri" class="text-gray-400 hover:text-balGold text-sm transition-colors">Galeri</a></li>
+                    </ul>
+                </div>
+
+                <!-- Service Areas (INTERACTIVE TAB NAVIGATOR) -->
+                <div>
+                    <h4 class="text-white font-heading font-bold mb-6">Hizmet Bölgeleri <span class="text-xs text-balGold font-normal block mt-1">(Gitmek için tıklayın)</span></h4>
+                    <ul class="space-y-3">
+                        <li>
+                            <button onclick="scrollToAndActivateDistrict('buyukcekmece')" class="flex items-center gap-2 text-gray-400 text-sm hover:text-balGold transition-all text-left w-full group">
+                                <i class="fa-solid fa-location-dot text-balGold text-xs group-hover:scale-125 transition-transform"></i> 
+                                <span class="border-b border-dashed border-gray-600 group-hover:border-balGold">Büyükçekmece</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button onclick="scrollToAndActivateDistrict('beylikduzu')" class="flex items-center gap-2 text-gray-400 text-sm hover:text-balGold transition-all text-left w-full group">
+                                <i class="fa-solid fa-location-dot text-balGold text-xs group-hover:scale-125 transition-transform"></i> 
+                                <span class="border-b border-dashed border-gray-600 group-hover:border-balGold">Beylikdüzü</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button onclick="scrollToAndActivateDistrict('esenyurt')" class="flex items-center gap-2 text-gray-400 text-sm hover:text-balGold transition-all text-left w-full group">
+                                <i class="fa-solid fa-location-dot text-balGold text-xs group-hover:scale-125 transition-transform"></i> 
+                                <span class="border-b border-dashed border-gray-600 group-hover:border-balGold">Esenyurt</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button onclick="scrollToAndActivateDistrict('avcilar')" class="flex items-center gap-2 text-gray-400 text-sm hover:text-balGold transition-all text-left w-full group">
+                                <i class="fa-solid fa-location-dot text-balGold text-xs group-hover:scale-125 transition-transform"></i> 
+                                <span class="border-b border-dashed border-gray-600 group-hover:border-balGold">Avcılar</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button onclick="scrollToAndActivateDistrict('bahcesehir')" class="flex items-center gap-2 text-gray-400 text-sm hover:text-balGold transition-all text-left w-full group">
+                                <i class="fa-solid fa-location-dot text-balGold text-xs group-hover:scale-125 transition-transform"></i> 
+                                <span class="border-b border-dashed border-gray-600 group-hover:border-balGold">Bahçeşehir</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-white font-heading font-bold mb-6">İletişim</h4>
+                    <ul class="space-y-4">
+                        <li class="text-gray-400 text-sm">
+                            <strong class="block text-gray-300 mb-1">Çalışma Saatleri:</strong>
+                            Pzt - Cmt: 09:00 - 19:00
+                        </li>
+                        <li>
+                            <a href="https://wa.me/905550000000" class="inline-flex items-center gap-2 text-balGold hover:text-white transition-colors text-sm font-medium">
+                                <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp ile Ulaşın
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="border-t border-balLightGray pt-8 text-center flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-xs mb-4 md:mb-0">
+                    &copy; 2026 BAL Detailing. Tüm hakları saklıdır.
+                </p>
+                <p class="text-gray-500 text-[10px]">
+                    Lüks Mobil Hizmet İstasyonu
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactions -->
+    <script>
+        // Interactive Service Area Data for Direct In-Page Content Switching
+        const districtTabs = {
+            buyukcekmece: {
+                title: "Büyükçekmece",
+                desc: "Mimaroba, Sinanoba, Güzelce, Tepekent, Alkent 2000 ve sahil şeridindeki tüm noktalara kesintisiz mobil servisimiz mevcuttur. Geniş villa garajlarına ve müstakil sitelere tam donanımlı sessiz jeneratörlü aracımızla anında konumlanıyoruz.",
+                time: "30-45 Dakika",
+                popular: "Seramik Kaplama & Detaylı Yıkama"
+            },
+            beylikduzu: {
+                title: "Beylikdüzü",
+                desc: "Adnan Kahveci, Beylikdüzü Marina, Kavaklı, Yakuplu ve tüm mahallelere yerinde lüks detaylandırma. Kapalı veya açık otopark fark etmeksizin tüm özel ekipmanlarımız ve koruyucu bariyerlerimizle profesyonel uygulama sunuyoruz.",
+                time: "20-30 Dakika",
+                popular: "Pasta Cila & Seramik Koruma"
+            },
+            esenyurt: {
+                title: "Esenyurt",
+                desc: "Ardıçlı, Esenkent ve çevresindeki büyük rezidans ve sitelerde profesyonel boya koruma ve mobil detaylı iç temizlik hizmeti. Güçlü vakum ve buhar gücümüzle aracınızı gün içinde parlatıyoruz.",
+                time: "30-40 Dakika",
+                popular: "Buharlı Detaylı İç Temizlik"
+            },
+            avcilar: {
+                title: "Avcılar",
+                desc: "Merkez, Gümüşpala, Cihangir, Ispartakule ve Bahçeşehir bağlantı yolları üzerindeki tüm lokasyonlara yerinde hizmet. Aracınız otoparkta park halindeyken biz tüm süreci titizlikle yönetip teslim ediyoruz.",
+                time: "35 Dakika",
+                popular: "Jant & Boya Koruma Paketi"
+            },
+            bahcesehir: {
+                title: "Bahçeşehir",
+                desc: "1. Kısım, 2. Kısım, lüks villa siteleri ve gölet çevresine özel VIP mobil detailing hizmeti sunuyoruz. Sizin hiçbir şeye dokunmanıza gerek kalmadan, aracınızın başında bekletmeden anahtar teslim uygulama gerçekleştiriyoruz.",
+                time: "25-35 Dakika",
+                popular: "9H Gold Premium Seramik Kaplama"
+            }
+        };
+
+        // Activates district tab content in the section
+        function activateDistrictTab(key) {
+            const data = districtTabs[key];
+            if (!data) return;
+
+            // Update Tab Button Styles
+            document.querySelectorAll('.district-tab-btn').forEach(btn => {
+                btn.className = "district-tab-btn flex-shrink-0 flex items-center gap-3 w-auto lg:w-full px-6 py-4 rounded-xl border transition-all text-left font-heading font-bold text-sm bg-balDark/40 border-balLightGray text-gray-400 hover:text-white hover:border-gray-500";
+            });
+            
+            const activeBtn = document.getElementById(`tab-btn-${key}`);
+            if (activeBtn) {
+                activeBtn.className = "district-tab-btn flex-shrink-0 flex items-center gap-3 w-auto lg:w-full px-6 py-4 rounded-xl border transition-all text-left font-heading font-bold text-sm bg-balDark border-balGold text-balGold shadow-[0_4px_12px_rgba(234,179,8,0.15)]";
+            }
+
+            // Animate content transition
+            const contentDiv = document.getElementById('district-content');
+            contentDiv.style.opacity = '0';
+            
+            setTimeout(() => {
+                document.getElementById('active-district-title').innerText = data.title;
+                document.getElementById('active-district-desc').innerText = data.desc;
+                document.getElementById('active-district-time').innerText = data.time;
+                document.getElementById('active-district-popular').innerText = data.popular;
+                document.getElementById('active-district-btn-text').innerText = `${data.title} Randevusu Al`;
+                document.getElementById('active-district-wa-btn').href = `https://wa.me/905550000000?text=Merhaba,%20${data.title}%20bölgesinde%20mobil%20detailing%20hizmeti%20almak%20istiyorum.`;
+                
+                contentDiv.style.opacity = '1';
+            }, 150);
+        }
+
+        // Scroll to the district section and activate specific tab (used from footer links)
+        function scrollToAndActivateDistrict(key) {
+            const section = document.getElementById('hizmet-bolgeleri');
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+                activateDistrictTab(key);
+            }
+        }
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on click link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Navbar Blur & Background on Scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-balDark/90');
+                navbar.classList.remove('bg-transparent', 'border-transparent');
+            } else {
+                navbar.classList.remove('bg-balDark/90');
+                navbar.classList.add('bg-transparent', 'border-transparent');
+            }
+        });
+
+        // Scroll Reveal Animations using Intersection Observer
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        };
+
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealObserver = new IntersectionObserver(revealCallback, revealOptions);
+
+        revealElements.forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // Initial trigger for WhatsApp buttons inside dynamic tabs on page load
+        activateDistrictTab('buyukcekmece');
+    </script>
+</body>
+</html>
